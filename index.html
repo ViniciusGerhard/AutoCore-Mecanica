@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AutoCore | Oficina mecânica</title>
+    <meta
+      name="description"
+      content="AutoCore: manutenção automotiva com tecnologia, qualidade e confiança."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <button type="button" class="skip" id="pular">Pular para o conteúdo</button>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="logo" href="#inicio"
+          ><img src="logo.svg" alt="AutoCore, início"
+        /></a>
+        <nav id="menu" aria-label="Principal">
+          <ul>
+            <li><a href="#inicio" data-nav="inicio">Início</a></li>
+            <li><a href="#servicos" data-nav="servicos">Serviços</a></li>
+            <li>
+              <a href="#agendamento" data-nav="agendamento">Agendamento</a>
+            </li>
+            <li>
+              <a href="#localizacao" data-nav="localizacao">Localização</a>
+            </li>
+          </ul>
+          <a class="btn btn-light" href="#agendamento">Agendar serviço</a>
+        </nav>
+        <button
+          type="button"
+          class="menu-btn"
+          id="menu-btn"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          Menu
+        </button>
+      </div>
+    </header>
+    <noscript
+      ><p class="wrap">Ative o JavaScript para usar o site.</p></noscript
+    >
+    <main id="conteudo" tabindex="-1">
+      <section class="view" data-view="inicio" aria-label="Início">
+        <div class="hero">
+          <div class="wrap hero-in">
+            <h1 tabindex="-1">Seu carro merece o melhor cuidado.</h1>
+            <p>
+              Na AutoCore, tecnologia, qualidade e confiança trabalham juntas
+              para manter seu veículo em perfeito funcionamento.
+            </p>
+            <div class="actions">
+              <a class="btn btn-light" href="#agendamento"
+                >Agende seu atendimento</a
+              ><a class="btn btn-line" href="#servicos"
+                >Conheça nossos serviços</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="section wrap">
+          <div class="section-head">
+            <h2>Principais serviços</h2>
+            <a class="textlink" href="#servicos">Ver todos os serviços</a>
+          </div>
+          <ul class="highlights" id="destaques"></ul>
+        </div>
+        <div class="section section-tint">
+          <div class="wrap split">
+            <div>
+              <h2>Diferenciais da AutoCore</h2>
+              <p class="lead">
+                Um atendimento pensado para você entender o que o seu veículo
+                precisa antes de qualquer decisão.
+              </p>
+            </div>
+            <ul class="features">
+              <li>
+                <div>
+                  <h3>Diagnóstico com tecnologia</h3>
+                  <p>
+                    Recursos eletrônicos ajudam a localizar a origem do problema
+                    com mais precisão.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Comunicação clara</h3>
+                  <p>
+                    Explicamos o serviço em linguagem simples e tiramos suas
+                    dúvidas.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Cuidado com a qualidade</h3>
+                  <p>Atenção aos detalhes em cada etapa da manutenção.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Agendamento organizado</h3>
+                  <p>
+                    Você escolhe o serviço, o dia e o horário em poucos passos.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="cta">
+          <div class="wrap cta-in">
+            <div>
+              <h2>Pronto para cuidar do seu carro?</h2>
+              <p>Monte seu agendamento em poucos minutos.</p>
+            </div>
+            <a class="btn btn-light" href="#agendamento">Agendar serviço</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="servicos" aria-label="Serviços" hidden>
+        <header class="page-head">
+          <div class="wrap">
+            <h1 tabindex="-1">Serviços</h1>
+            <p>
+              Conheça os serviços oferecidos pela oficina, da revisão de rotina
+              ao diagnóstico eletrônico.
+            </p>
+          </div>
+        </header>
+        <div class="section wrap">
+          <ul class="cards" id="lista-servicos"></ul>
+        </div>
+      </section>
+
+      <section
+        class="view"
+        data-view="agendamento"
+        aria-label="Agendamento"
+        hidden
+      >
+        <header class="page-head">
+          <div class="wrap">
+            <h1 tabindex="-1">Agendamento</h1>
+            <p>
+              Simulação de agendamento. Nada é enviado à oficina e nenhuma
+              reserva real é feita.
+            </p>
+          </div>
+        </header>
+        <div class="section wrap booking" id="booking">
+          <div class="panel-box">
+            <ol class="stepper" id="stepper">
+              <li>
+                <button type="button" data-goto="1">
+                  <b>1</b><span>Serviço</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-goto="2">
+                  <b>2</b><span>Seus dados</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-goto="3">
+                  <b>3</b><span>Veículo</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-goto="4">
+                  <b>4</b><span>Data</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-goto="5">
+                  <b>5</b><span>Horário</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" data-goto="6">
+                  <b>6</b><span>Revisão</span>
+                </button>
+              </li>
+            </ol>
+            <form id="form" novalidate>
+              <fieldset class="step" data-step="1" hidden>
+                <legend tabindex="-1">Qual serviço você precisa?</legend>
+                <div
+                  class="choices"
+                  id="escolha-servico"
+                  role="radiogroup"
+                  aria-label="Serviços disponíveis"
+                ></div>
+                <p class="error" id="serviceId-erro" role="alert"></p>
+              </fieldset>
+              <fieldset class="step" data-step="2" hidden>
+                <legend tabindex="-1">Seus dados</legend>
+                <div class="grid">
+                  <div class="field">
+                    <label for="name">Nome completo</label
+                    ><input
+                      id="name"
+                      name="name"
+                      autocomplete="name"
+                      maxlength="80"
+                      required
+                      aria-describedby="name-erro"
+                    />
+                    <p class="error" id="name-erro"></p>
+                  </div>
+                  <div class="field">
+                    <label for="phone">Telefone</label
+                    ><input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      inputmode="numeric"
+                      autocomplete="tel"
+                      placeholder="(00) 00000-0000"
+                      required
+                      aria-describedby="phone-erro"
+                    />
+                    <p class="error" id="phone-erro"></p>
+                  </div>
+                  <div class="field">
+                    <label for="email">E-mail <small>(opcional)</small></label
+                    ><input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      maxlength="120"
+                      aria-describedby="email-erro"
+                    />
+                    <p class="error" id="email-erro"></p>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="step" data-step="3" hidden>
+                <legend tabindex="-1">Dados do veículo</legend>
+                <div class="grid">
+                  <div class="field">
+                    <label for="brand">Marca</label
+                    ><input
+                      id="brand"
+                      name="brand"
+                      maxlength="40"
+                      required
+                      aria-describedby="brand-erro"
+                    />
+                    <p class="error" id="brand-erro"></p>
+                  </div>
+                  <div class="field">
+                    <label for="model">Modelo</label
+                    ><input
+                      id="model"
+                      name="model"
+                      maxlength="60"
+                      required
+                      aria-describedby="model-erro"
+                    />
+                    <p class="error" id="model-erro"></p>
+                  </div>
+                  <div class="field">
+                    <label for="year">Ano</label
+                    ><input
+                      id="year"
+                      name="year"
+                      inputmode="numeric"
+                      maxlength="4"
+                      required
+                      aria-describedby="year-erro"
+                    />
+                    <p class="error" id="year-erro"></p>
+                  </div>
+                  <div class="field">
+                    <label for="plate">Placa <small>(opcional)</small></label
+                    ><input
+                      id="plate"
+                      name="plate"
+                      maxlength="8"
+                      placeholder="ABC1D23"
+                      aria-describedby="plate-erro"
+                    />
+                    <p class="error" id="plate-erro"></p>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="step" data-step="4" hidden>
+                <legend tabindex="-1">Escolha a data</legend>
+                <div class="calendar">
+                  <div class="cal-head">
+                    <button
+                      type="button"
+                      class="btn btn-ghost"
+                      id="mes-ant"
+                      aria-label="Mês anterior"
+                    >
+                      Anterior</button
+                    ><strong id="mes-titulo" aria-live="polite"></strong
+                    ><button
+                      type="button"
+                      class="btn btn-ghost"
+                      id="mes-prox"
+                      aria-label="Próximo mês"
+                    >
+                      Próximo
+                    </button>
+                  </div>
+                  <div class="cal-week" aria-hidden="true">
+                    <span>Dom</span><span>Seg</span><span>Ter</span
+                    ><span>Qua</span><span>Qui</span><span>Sex</span
+                    ><span>Sáb</span>
+                  </div>
+                  <div class="cal-days" id="dias"></div>
+                  <ul class="legend">
+                    <li><i class="l-on"></i>Disponível</li>
+                    <li><i class="l-off"></i>Indisponível</li>
+                    <li><i class="l-sel"></i>Selecionado</li>
+                  </ul>
+                </div>
+                <p class="note">
+                  Dias de atendimento ilustrativos, para demonstração.
+                </p>
+                <p class="error" id="date-erro" role="alert"></p>
+              </fieldset>
+              <fieldset class="step" data-step="5" hidden>
+                <legend tabindex="-1">Escolha o horário</legend>
+                <p id="data-escolhida" class="lead"></p>
+                <div class="slots" id="horarios"></div>
+                <p class="note">
+                  Horários ilustrativos. Os já reservados nesta sessão aparecem
+                  riscados.
+                </p>
+                <p class="error" id="time-erro" role="alert"></p>
+              </fieldset>
+              <fieldset class="step" data-step="6" hidden>
+                <legend tabindex="-1">Revise seu agendamento</legend>
+                <dl class="summary" id="revisao"></dl>
+              </fieldset>
+              <div class="form-nav">
+                <button type="button" class="btn btn-ghost" id="voltar">
+                  Voltar</button
+                ><button type="submit" class="btn btn-dark" id="avancar">
+                  Continuar
+                </button>
+              </div>
+            </form>
+          </div>
+          <aside class="ticket" aria-label="Resumo parcial">
+            <h2>Sua ordem de serviço</h2>
+            <dl class="summary" id="previa"></dl>
+          </aside>
+        </div>
+        <div class="section wrap" id="sucesso" hidden>
+          <div class="success">
+            <h2 tabindex="-1">Agendamento realizado com sucesso!</h2>
+            <p class="code" id="codigo"></p>
+            <dl class="summary" id="comprovante"></dl>
+            <p class="warning">
+              Esta é uma demonstração visual. A oficina não foi comunicada e
+              nenhuma reserva real foi feita.
+            </p>
+            <div class="actions">
+              <button type="button" class="btn btn-dark" id="novo">
+                Fazer novo agendamento
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="view"
+        data-view="localizacao"
+        aria-label="Localização"
+        hidden
+      >
+        <header class="page-head">
+          <div class="wrap">
+            <h1 tabindex="-1">Localização e horários</h1>
+            <p>Endereço e formas de contato da oficina.</p>
+          </div>
+        </header>
+        <div class="section wrap">
+          <div class="info">
+            <div>
+              <div>
+                <h2>Endereço</h2>
+                <p data-biz="address"></p>
+              </div>
+            </div>
+            <div>
+              <div>
+                <h2>Telefone e contato</h2>
+                <p data-biz="phone"></p>
+                <p data-biz="email"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-in">
+        <div>
+          <a class="logo" href="#inicio"
+            ><img src="logo.svg" alt="AutoCore, início"
+          /></a>
+          <p>Tecnologia, qualidade e confiança para o seu veículo.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <h2>Navegação</h2>
+          <ul>
+            <li><a href="#inicio" data-nav="inicio">Início</a></li>
+            <li><a href="#servicos" data-nav="servicos">Serviços</a></li>
+            <li>
+              <a href="#agendamento" data-nav="agendamento">Agendamento</a>
+            </li>
+            <li>
+              <a href="#localizacao" data-nav="localizacao">Localização</a>
+            </li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contato</h2>
+          <p data-biz="address"></p>
+          <p data-biz="phone"></p>
+          <p data-biz="email"></p>
+        </div>
+      </div>
+      <p class="wrap legal">
+        © <span id="ano"></span> AutoCore. Site demonstrativo.
+      </p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
