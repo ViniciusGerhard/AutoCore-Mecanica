@@ -2,12 +2,12 @@
 :root {
   --navy: #101f33;
   --blue: #1d3557;
-  --silver: #c0c7d1;
+  --silver: #f1f1f1;
   --mist: #f3f5f8;
   --steel: #343e4b;
   --sky: #5b8fd6;
   --danger: #a52a2a;
-  --line: #dde2e9;
+  --line: #003b8d;
 }
 * {
   box-sizing: border-box;
@@ -23,7 +23,7 @@ body {
     "Segoe UI",
     sans-serif;
   color: var(--steel);
-  background: #fff;
+  background: #f5f3f3;
 }
 h1,
 h2,
@@ -84,7 +84,7 @@ button:disabled {
   top: -60px;
   z-index: 50;
   padding: 8px 14px;
-  background: #fff;
+  background: #ffffff;
   border: 1px solid var(--navy);
 }
 .skip:focus {
@@ -263,11 +263,11 @@ button:disabled {
 }
 .cta {
   background: var(--blue);
-  color: #e3e8ef;
-  padding-block: 48px;
+  color: #eef1f5;
+  padding-block: 60px;
 }
 .cta h2 {
-  color: #fff;
+  color: #ccd0d6;
 }
 .cta-in {
   display: flex;
@@ -311,7 +311,7 @@ button:disabled {
   background: none;
   border: 1px solid var(--silver);
   border-radius: 6px;
-  color: #fff;
+  color: #ffffff;
 }
 .placeholder {
   border: 1px dashed currentColor;
@@ -641,7 +641,7 @@ button:disabled {
   max-width: calc(100% - 32px);
   padding: 14px 20px;
   background: var(--blue);
-  color: #fff;
+  color: #ffffff;
   border-radius: 6px;
 }
 .toast.show {
