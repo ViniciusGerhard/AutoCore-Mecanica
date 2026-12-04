@@ -263,11 +263,11 @@ button:disabled {
 }
 .cta {
   background: var(--blue);
-  color: #eef1f5;
+  color: #f0e5e5;
   padding-block: 60px;
 }
 .cta h2 {
-  color: #ccd0d6;
+  color: #ffffff;
 }
 .cta-in {
   display: flex;
