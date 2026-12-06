@@ -64,6 +64,11 @@
       name: "Manutenção geral",
       text: "Avaliação e reparo de itens mecânicos conforme a necessidade do carro.",
     },
+    {
+      id: "outros",
+      name: "Outros",
+      text: "Descreva o problema ou serviço desejado para nossa equipe avaliar.",
+    },
   ];
   const HIGHLIGHTS = ["revisao", "oleo", "freio", "diagnostico"];
   const TITLES = {
@@ -200,8 +205,8 @@
         );
       }
       if (escolhaServico) {
-        const radio = el("input", {
-          type: "radio",
+        const checkbox = el("input", {
+          type: "checkbox",
           name: "serviceId",
           value: s.id,
         });
@@ -209,7 +214,7 @@
           el(
             "label",
             { className: "choice" },
-            radio,
+            checkbox,
             el("span", { textContent: s.name }),
           ),
         );
@@ -386,7 +391,14 @@
      ========================================================= */
   const digits = (v) => v.replace(/\D/g, "");
   const VALIDATORS = {
-    serviceId: (v) => (v ? "" : "Escolha um serviço para continuar."),
+    serviceId: (v) =>
+      Array.isArray(v) && v.length > 0
+        ? ""
+        : "Escolha pelo menos um serviço para continuar.",
+    otherDescription: (v) =>
+      !draft.serviceId.includes("outros") || v.trim().length >= 5
+        ? ""
+        : "Descreva o problema para continuar.",
     name: (v) =>
       v.trim().split(/\s+/).length >= 2 && v.trim().length >= 5
         ? ""
@@ -417,7 +429,7 @@
       v && isSlotFree(draft.date, v) ? "" : "Selecione um horário disponível.",
   };
   const STEP_FIELDS = {
-    1: ["serviceId"],
+    1: ["serviceId", "otherDescription"],
     2: ["name", "phone", "email"],
     3: ["brand", "model", "year", "plate"],
     4: ["date"],
@@ -426,7 +438,8 @@
 
   function validateField(field) {
     const message = VALIDATORS[field](draft[field]);
-    $(`#${field}-erro`).textContent = message;
+    const erroEl = $(`#${field}-erro`);
+    if (erroEl) erroEl.textContent = message;
     $(`#${field}`)?.setAttribute("aria-invalid", Boolean(message));
     return !message;
   }
@@ -455,6 +468,15 @@
     const vehicle = [data.brand, data.model, data.year]
       .filter(Boolean)
       .join(" ");
+    const selectedServices = (data.serviceId ?? [])
+      .map((id) =>
+        id === "outros" && data.otherDescription
+          ? `Outros — ${data.otherDescription}`
+          : serviceName(id),
+      )
+      .filter(Boolean)
+      .join(", ");
+
     return [
       ["Cliente", data.name],
       ["Contato", [data.phone, data.email].filter(Boolean).join(", ")],
@@ -462,7 +484,7 @@
         "Veículo",
         vehicle && data.plate ? `${vehicle}, placa ${data.plate}` : vehicle,
       ],
-      ["Serviço", serviceName(data.serviceId)],
+      ["Serviço", selectedServices],
       ["Data", data.date ? formatDate(data.date) : ""],
       ["Horário", data.time],
     ];
@@ -520,13 +542,14 @@
   }
 
   const syncChoices = () =>
-    $$('input[name="serviceId"]').forEach((r) => {
-      r.checked = r.value === draft.serviceId;
+    $$('input[name="serviceId"]').forEach((c) => {
+      c.checked = draft.serviceId.includes(c.value);
     });
 
   function resetBooking() {
     draft = {
-      serviceId: "",
+      serviceId: [],
+      otherDescription: "",
       name: "",
       phone: "",
       email: "",
@@ -541,6 +564,8 @@
     finished = false;
     visibleMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     $("#form").reset();
+    const campoOutros = $("#campo-outros");
+    if (campoOutros) campoOutros.hidden = true;
     $$(".error").forEach((e) => {
       e.textContent = "";
     });
@@ -553,14 +578,37 @@
   function onInput(e) {
     const { name } = e.target;
     if (!(name in draft)) return;
-    let { value } = e.target;
-    if (name === "phone") value = e.target.value = formatPhone(value);
-    if (name === "year") value = e.target.value = digits(value);
-    if (name === "plate") value = value.toUpperCase();
-    draft[name] = value;
-    if (name === "serviceId") $("#serviceId-erro").textContent = "";
-    else if (e.target.getAttribute("aria-invalid") === "true")
-      validateField(name);
+
+    if (name === "serviceId") {
+      draft.serviceId = $$('input[name="serviceId"]:checked').map(
+        (c) => c.value,
+      );
+      $("#serviceId-erro").textContent = "";
+      const campoOutros = $("#campo-outros");
+      if (campoOutros) {
+        const ehOutros = draft.serviceId.includes("outros");
+        campoOutros.hidden = !ehOutros;
+        if (ehOutros && e.target.value === "outros" && e.target.checked) {
+          $("#otherDescription")?.focus();
+        } else if (!ehOutros) {
+          draft.otherDescription = "";
+          if ($("#otherDescription")) $("#otherDescription").value = "";
+          if ($("#otherDescription-erro"))
+            $("#otherDescription-erro").textContent = "";
+        }
+      }
+    } else {
+      let { value } = e.target;
+      if (name === "phone") value = e.target.value = formatPhone(value);
+      if (name === "year") value = e.target.value = digits(value);
+      if (name === "plate") value = value.toUpperCase();
+      draft[name] = value;
+
+      if (e.target.getAttribute("aria-invalid") === "true") {
+        validateField(name);
+      }
+    }
+
     renderPreview();
     renderStepper();
   }
@@ -608,7 +656,10 @@
       return toast("Revise esta etapa antes de confirmar.");
     }
     const clean = Object.fromEntries(
-      Object.entries(draft).map(([k, v]) => [k, v.trim()]),
+      Object.entries(draft).map(([k, v]) => [
+        k,
+        typeof v === "string" ? v.trim() : v,
+      ]),
     );
     const booking = {
       ...clean,
@@ -639,12 +690,89 @@
     // Se veio de um destaque na home (?servico=...), já seleciona e vai para etapa 2
     const paramServico = new URLSearchParams(location.search).get("servico");
     if (paramServico && SERVICES.some((s) => s.id === paramServico)) {
-      draft.serviceId = paramServico;
-      step = 2;
+      draft.serviceId = [paramServico];
+      step = paramServico === "outros" ? 1 : 2;
       syncChoices();
       renderStep();
     }
   }
 
   showView(false);
+})();
+
+/* =========================================================
+   SISTEMA MECÂNICO
+   ========================================================= */
+(() => {
+  const container = document.getElementById("lista-mecanico");
+  const totalEl = document.getElementById("total-agendamentos");
+  if (!container || !totalEl) return;
+
+  const agendamentos = [
+    {
+      code: "AC-1041",
+      service: "Revisão preventiva",
+      name: "Carlos Eduardo",
+      phone: "(47) 99912-3456",
+      vehicle: "Volkswagen Golf 2020 - ABC1D23",
+      datetime: "08/12/2026 às 09:00",
+      status: "Pendente",
+    },
+    {
+      code: "AC-1042",
+      service: "Sistema de freios",
+      name: "Mariana Silva",
+      phone: "(47) 98845-7890",
+      vehicle: "Honda Civic 2022 - XYZ9K88",
+      datetime: "08/12/2026 às 14:30",
+      status: "Pendente",
+    },
+  ];
+
+  function render() {
+    totalEl.textContent = agendamentos.length;
+
+    container.innerHTML = agendamentos
+      .map((item, i) => {
+        const statusClass =
+          item.status === "Concluído"
+            ? "badge-ok"
+            : item.status === "Cancelado"
+              ? "badge-cancel"
+              : "badge-pend";
+
+        return `
+          <article class="mec-card">
+            <div class="mec-card-head">
+              <div>
+                <span class="mec-code">${item.code}</span>
+                <h3>${item.service}</h3>
+              </div>
+              <span class="badge ${statusClass}">${item.status}</span>
+            </div>
+            <dl class="summary">
+              <div><dt>Cliente</dt><dd>${item.name} (${item.phone})</dd></div>
+              <div><dt>Veículo</dt><dd>${item.vehicle}</dd></div>
+              <div><dt>Horário</dt><dd>${item.datetime}</dd></div>
+            </dl>
+            <div class="actions mec-actions">
+              <button type="button" class="btn btn-dark" data-action="concluir" data-index="${i}">Concluir</button>
+              <button type="button" class="btn btn-danger" data-action="cancelar" data-index="${i}">Cancelar</button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  container.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn) return;
+    const idx = Number(btn.dataset.index);
+    agendamentos[idx].status =
+      btn.dataset.action === "concluir" ? "Concluído" : "Cancelado";
+    render();
+  });
+
+  render();
 })();

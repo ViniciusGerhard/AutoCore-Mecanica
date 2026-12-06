@@ -666,6 +666,24 @@ button:disabled {
 .success .actions {
   justify-content: center;
 }
+#campo-outros {
+  margin-top: 20px;
+}
+
+#campo-outros[hidden] {
+  display: none;
+}
+
+#campo-outros textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line, #dce3ec);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  box-sizing: border-box;
+}
 
 /* ===================================================================== */
 /* ESTILOS GLOBAIS: RODAPÉ E AVISO TOAST (Todas as páginas)              */
@@ -794,5 +812,292 @@ main {
   }
   .hero h1 {
     font-size: 2.2rem;
+  }
+}
+/* ===================================================================== */
+/* TELA DE ENTRADA (FUNDO AZUL + QUADRADO CENTRAL)                       */
+/* ===================================================================== */
+body.entry-page {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--brand-deep, #0b1f3a), var(--navy, #163a6b));
+}
+
+.entry-card {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 420px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.entry-logo {
+  display: block;
+  align-self: center;
+  height: 52px;
+  width: auto;
+  margin: 0 auto 16px;
+}
+
+.entry-card h1 {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  color: var(--navy, #163a6b);
+}
+
+.entry-card p {
+  margin: 0 0 28px;
+  color: #556270;
+  font-size: 0.95rem;
+}
+
+.entry-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entry-actions .btn {
+  width: 100%;
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 1rem;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--navy, #163a6b);
+  border: 2px solid var(--navy, #163a6b);
+}
+
+.btn-outline:hover {
+  background: var(--navy, #163a6b);
+  color: #fff;
+}
+/* ===================================================================== */
+/* PAINEL DO MECÂNICO (CARDS DE AGENDAMENTO)                             */
+/* ===================================================================== */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-head h2 {
+  margin: 0;
+  color: var(--navy, #163a6b);
+}
+
+.mec-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.mec-card {
+  background: #fff;
+  border: 1px solid var(--line, #dce3ec);
+  border-top: 5px solid var(--navy, #163a6b);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 4px 14px rgba(11, 31, 58, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mec-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11, 31, 58, 0.1);
+}
+
+.mec-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line, #e5eaf0);
+}
+
+.mec-card-head h3 {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+  color: var(--navy, #163a6b);
+}
+
+.mec-code {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--blue, #1d5fa7);
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-pend {
+  background: #e8f1fb;
+  color: var(--navy, #163a6b);
+  border: 1px solid #c3daf5;
+}
+
+.badge-ok {
+  background: #e6f4ea;
+  color: #137333;
+  border: 1px solid #b7e1c4;
+}
+
+.badge-cancel {
+  background: #fce8e6;
+  color: #b3261e;
+  border: 1px solid #f5c2be;
+}
+
+.mec-card .summary {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.mec-card .summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mec-card .summary dt {
+  font-weight: 600;
+  color: #556270;
+}
+
+.mec-card .summary dd {
+  margin: 0;
+  text-align: right;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.mec-actions {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, #e5eaf0);
+  display: flex;
+  gap: 10px;
+}
+
+.mec-actions .btn {
+  flex: 1;
+  text-align: center;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+/* ===================================================================== */
+/* COMPROVANTE DE AGENDAMENTO (ESTILO PADRÃO DO PAINEL)                  */
+/* ===================================================================== */
+.success {
+  max-width: 640px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--line, #dce3ec);
+  border-top: 5px solid var(--navy, #163a6b);
+  border-radius: 10px;
+  padding: 32px 28px;
+  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.08);
+}
+
+.success h2 {
+  margin: 0 0 6px;
+  text-align: center;
+  color: var(--navy, #163a6b);
+  font-size: 1.5rem;
+}
+
+.success > p {
+  margin: 0 0 24px;
+  text-align: center;
+  color: var(--blue, #1d5fa7);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.success .summary {
+  margin: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.success .summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line, #e5eaf0);
+}
+
+.success .summary > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.success .summary dt {
+  font-weight: 600;
+  color: #556270;
+  flex-shrink: 0;
+}
+
+.success .summary dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.success .btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 20px;
+  font-size: 1rem;
+}
+
+@media (max-width: 540px) {
+  .success {
+    padding: 24px 18px;
+  }
+
+  .success .summary > div {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .success .summary dd {
+    text-align: left;
   }
 }

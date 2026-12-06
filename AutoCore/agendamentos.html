@@ -65,9 +65,20 @@
 
               <form id="form" novalidate>
                 <fieldset class="step" data-step="1">
-                  <legend tabindex="-1">1. Escolha o serviço</legend>
-                  <div class="choices" id="escolha-servico"></div>
-                  <p class="error" id="serviceId-erro" role="alert"></p>
+                <legend tabindex="-1">1. Escolha o serviço</legend>
+                <div class="choices" id="escolha-servico"></div>
+                <p class="error" id="serviceId-erro" role="alert"></p>
+
+                 <div class="field" id="campo-outros" hidden>
+                <label for="otherDescription">Descreva o problema do veículo</label>
+                <textarea
+                id="otherDescription"
+                name="otherDescription"
+                rows="4"
+                placeholder="Ex.: Barulho na suspensão dianteira ao passar em lombadas..."
+                ></textarea>
+                <p class="error" id="otherDescription-erro" role="alert"></p>
+                </div>
                 </fieldset>
 
                 <fieldset class="step" data-step="2" hidden>
@@ -182,8 +193,9 @@
           </ul>
         </nav>
         <div>
-          <h2>Contato</h2>
+          <h2>Localização</h2>
           <p>Av. Cel. Procópio Gomes, 911 - Bucarein, Joinville - SC, 89202-423</p><br>
+          <h2>Contato</h2>
           <p data-biz="phone"></p>
           <p data-biz="email"></p>
         </div>
