@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Início | AutoCore</title>
+    <meta
+      name="description"
+      content="AutoCore: manutenção automotiva com tecnologia, qualidade e confiança."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <button type="button" class="skip" id="pular">Pular para o conteúdo</button>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="logo" href="index.html">
+          <img src="logo.png" alt="AutoCore, início" />
+        </a>
+        <nav id="menu" aria-label="Principal">
+          <ul>
+            <li><a href="index.html" aria-current="page">Início</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="agendamentos.html">Agendamento</a></li>
+            <li><a href="localizacao.html">Localização</a></li>
+          </ul>
+          <a class="btn btn-light" href="agendamentos.html">Agendar serviço</a>
+        </nav>
+        <button
+          type="button"
+          class="menu-btn"
+          id="menu-btn"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <section class="view" data-view="inicio" aria-label="Início">
+        <div class="hero">
+          <div class="wrap hero-in">
+            <h1 tabindex="-1">Seu carro merece o melhor cuidado.</h1>
+            <p>
+              Na AutoCore, tecnologia, qualidade e confiança trabalham juntas
+              para manter seu veículo em perfeito funcionamento.
+            </p>
+            <div class="actions">
+              <a class="btn btn-light" href="agendamentos.html">Agende seu atendimento</a>
+              <a class="btn btn-line" href="servicos.html">Conheça nossos serviços</a>
+            </div>
+          </div>
+        </div>
+        <div class="section wrap">
+          <div class="section-head">
+            <h2>Principais serviços</h2>
+            <a class="textlink" href="servicos.html">Ver todos os serviços</a>
+          </div>
+          <ul class="highlights" id="destaques"></ul>
+        </div>
+        <div class="section section-tint">
+          <div class="cta">
+            <div class="wrap cta-in">
+              <div>
+                <h2>Pronto para cuidar do seu carro?</h2>
+                <p>Monte seu agendamento em poucos minutos.</p>
+              </div>
+              <a class="btn btn-light" href="agendamentos.html">Agendar serviço</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-in">
+        <div>
+          <a class="logo" href="index.html">
+            <img src="logo.png" alt="AutoCore, início" />
+          </a>
+          <p>Tecnologia, qualidade e confiança para o seu veículo.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <h2>Navegação</h2>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="agendamentos.html">Agendamento</a></li>
+            <li><a href="localizacao.html">Localização</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Localização</h2>
+          <p>Av. Cel. Procópio Gomes, 911 - Bucarein, Joinville - SC, 89202-423</p><br>
+          <h2>Contato</h2>
+          <p data-biz="phone"></p>
+          <p data-biz="email"></p>
+        </div>
+      </div>
+      <p class="wrap legal">© <span id="ano"></span> AutoCore.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

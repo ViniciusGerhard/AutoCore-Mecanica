@@ -5,69 +5,21 @@
      CONFIGURAÇÕES (edite aqui)
      ========================================================= */
   const CONFIG = {
-    // Dados reais da oficina. Campos vazios aparecem como "[Preencher ...]".
     business: {
       address: "Rua dos Anjos, 456",
       phone: "47 991375967",
       email: "autocoreoficina@gmail.com",
     },
-    // Agenda ILUSTRATIVA do simulador. Chave: 0 = domingo ... 6 = sábado.
-    // Um dia sem horários fica indisponível no calendário.
     schedule: {
       0: [],
-      1: [
-        "08:00",
-        "09:00",
-        "10:00",
-        "11:00",
-        "13:30",
-        "14:30",
-        "15:30",
-        "16:30",
-      ],
-      2: [
-        "08:00",
-        "09:00",
-        "10:00",
-        "11:00",
-        "13:30",
-        "14:30",
-        "15:30",
-        "16:30",
-      ],
-      3: [
-        "08:00",
-        "09:00",
-        "10:00",
-        "11:00",
-        "13:30",
-        "14:30",
-        "15:30",
-        "16:30",
-      ],
-      4: [
-        "08:00",
-        "09:00",
-        "10:00",
-        "11:00",
-        "13:30",
-        "14:30",
-        "15:30",
-        "16:30",
-      ],
-      5: [
-        "08:00",
-        "09:00",
-        "10:00",
-        "11:00",
-        "13:30",
-        "14:30",
-        "15:30",
-        "16:30",
-      ],
+      1: ["08:00", "09:00", "10:00", "11:00", "13:30", "14:30", "15:30", "16:30"],
+      2: ["08:00", "09:00", "10:00", "11:00", "13:30", "14:30", "15:30", "16:30"],
+      3: ["08:00", "09:00", "10:00", "11:00", "13:30", "14:30", "15:30", "16:30"],
+      4: ["08:00", "09:00", "10:00", "11:00", "13:30", "14:30", "15:30", "16:30"],
+      5: ["08:00", "09:00", "10:00", "11:00", "13:30", "14:30", "15:30", "16:30"],
       6: ["08:00", "09:00", "10:00", "11:00"],
     },
-    closedDates: [], // datas sem atendimento, no formato 'AAAA-MM-DD'
+    closedDates: [],
     monthsAhead: 12,
   };
 
@@ -135,7 +87,6 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  // Cria elementos usando texto puro (evita injeção de HTML pelos formulários).
   function el(tag, props = {}, ...children) {
     const node = Object.assign(document.createElement(tag), props);
     node.append(...children);
@@ -156,6 +107,7 @@
   let toastTimer;
   function toast(message) {
     const box = $("#toast");
+    if (!box) return;
     box.textContent = message;
     box.classList.add("show");
     clearTimeout(toastTimer);
@@ -165,12 +117,15 @@
   /* =========================================================
      NAVEGAÇÃO E MENU
      ========================================================= */
+  const isMultiView = () => $$(".view").length > 1;
+
   const currentRoute = () => {
     const r = location.hash.slice(1);
     return TITLES[r] ? r : "inicio";
   };
 
   function showView(moveFocus) {
+    if (!isMultiView()) return;
     const route = currentRoute();
     $$(".view").forEach((v) => {
       v.hidden = v.dataset.view !== route;
@@ -182,19 +137,17 @@
     );
     document.title = `${TITLES[route]} | AutoCore`;
     closeMenu();
-    if (route === "agendamento" && !finished) renderStep();
+    if (route === "agendamento" && !finished && $("#form")) renderStep();
     window.scrollTo({ top: 0, behavior: "instant" });
     if (moveFocus)
       $(`[data-view="${route}"] h1`)?.focus({ preventScroll: true });
   }
-  function goTo(route) {
-    if (currentRoute() === route) showView(true);
-    else location.hash = route;
-  }
 
   function setMenu(open) {
-    $("#menu").classList.toggle("open", open);
+    const menu = $("#menu");
     const btn = $("#menu-btn");
+    if (!menu || !btn) return;
+    menu.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", open);
     btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     btn.textContent = open ? "Fechar" : "Menu";
@@ -202,85 +155,82 @@
   const closeMenu = () => setMenu(false);
 
   function initNavigation() {
-    $("#menu-btn").addEventListener("click", () =>
+    $("#menu-btn")?.addEventListener("click", () =>
       setMenu(!$("#menu").classList.contains("open")),
     );
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && $("#menu").classList.contains("open")) {
+      if (e.key === "Escape" && $("#menu")?.classList.contains("open")) {
         closeMenu();
-        $("#menu-btn").focus();
+        $("#menu-btn")?.focus();
       }
     });
     document.addEventListener("click", (e) => {
       if (!e.target.closest(".topbar")) closeMenu();
       const link = e.target.closest('a[href^="#"]');
-      if (!link) return;
+      if (!link || !isMultiView()) return;
       closeMenu();
       const route = link.hash.slice(1);
-      if (route === "agendamento" && finished) resetBooking();
+      if (route === "agendamento" && finished && $("#form")) resetBooking();
       if (route === currentRoute()) {
         e.preventDefault();
         showView(true);
       }
     });
     window.addEventListener("hashchange", () => showView(true));
-    $("#pular").addEventListener("click", () => $("#conteudo").focus());
+    $("#pular")?.addEventListener("click", () => $("#conteudo")?.focus());
   }
 
   /* =========================================================
      SERVIÇOS E INFORMAÇÕES DA OFICINA
      ========================================================= */
-  function bookService(id) {
-    if (finished) resetBooking();
-    draft.serviceId = id;
-    step = 2;
-    syncChoices();
-    goTo("agendamento");
-  }
-
   function renderServices() {
+    const listaServicos = $("#lista-servicos");
+    const escolhaServico = $("#escolha-servico");
+    const destaques = $("#destaques");
+
     SERVICES.forEach((s) => {
-      // Página Serviços: só informação (nome e descrição).
-      $("#lista-servicos").append(
-        el(
-          "li",
-          { className: "card" },
-          el("h2", { textContent: s.name }),
-          el("p", { textContent: s.text }),
-        ),
-      );
-      // Etapa 1 do agendamento: opções para escolher.
-      const radio = el("input", {
-        type: "radio",
-        name: "serviceId",
-        value: s.id,
-      });
-      $("#escolha-servico").append(
-        el(
-          "label",
-          { className: "choice" },
-          radio,
-          el("span", { textContent: s.name }),
-        ),
-      );
+      if (listaServicos) {
+        listaServicos.append(
+          el(
+            "li",
+            { className: "card" },
+            el("h2", { textContent: s.name }),
+            el("p", { textContent: s.text }),
+          ),
+        );
+      }
+      if (escolhaServico) {
+        const radio = el("input", {
+          type: "radio",
+          name: "serviceId",
+          value: s.id,
+        });
+        escolhaServico.append(
+          el(
+            "label",
+            { className: "choice" },
+            radio,
+            el("span", { textContent: s.name }),
+          ),
+        );
+      }
     });
-    SERVICES.filter((s) => HIGHLIGHTS.includes(s.id)).forEach((s) => {
-      const link = el(
-        "a",
-        { href: "#agendamento" },
-        el(
-          "div",
-          {},
-          el("h3", { textContent: s.name }),
-          el("p", { textContent: s.text }),
-        ),
-      );
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-        bookService(s.id);
+
+    if (destaques) {
+      SERVICES.filter((s) => HIGHLIGHTS.includes(s.id)).forEach((s) => {
+        const link = el(
+          "a",
+          { href: `agendamentos.html?servico=${s.id}` },
+          el(
+            "div",
+            {},
+            el("h3", { textContent: s.name }),
+            el("p", { textContent: s.text }),
+          ),
+        );
+        destaques.append(el("li", {}, link));
       });
-      $("#destaques").append(el("li", {}, link));
-    });
+    }
   }
 
   const BIZ_LABELS = {
@@ -305,7 +255,8 @@
         ),
       ),
     );
-    $("#ano").textContent = new Date().getFullYear();
+    const ano = $("#ano");
+    if (ano) ano.textContent = new Date().getFullYear();
   }
 
   /* =========================================================
@@ -530,7 +481,6 @@
   }
   const renderPreview = () => fillSummary("#previa", summaryRows(draft));
 
-  // Maior etapa que pode ser aberta: a primeira ainda incompleta.
   function reachableStep() {
     for (let n = 1; n < LAST_STEP; n++) if (!isStepValid(n)) return n;
     return LAST_STEP;
@@ -549,7 +499,6 @@
   }
 
   function renderStep(moveFocus = false) {
-    // Um horário pode ter passado ou sido ocupado: nunca avança além do que é válido.
     if (draft.date && draft.time && !isSlotFree(draft.date, draft.time))
       draft.time = "";
     step = Math.min(step, reachableStep());
@@ -680,9 +629,22 @@
      ========================================================= */
   renderServices();
   renderBusiness();
-  resetBooking();
   initNavigation();
-  initCalendar();
-  initForm();
+
+  if ($("#form")) {
+    resetBooking();
+    initCalendar();
+    initForm();
+
+    // Se veio de um destaque na home (?servico=...), já seleciona e vai para etapa 2
+    const paramServico = new URLSearchParams(location.search).get("servico");
+    if (paramServico && SERVICES.some((s) => s.id === paramServico)) {
+      draft.serviceId = paramServico;
+      step = 2;
+      syncChoices();
+      renderStep();
+    }
+  }
+
   showView(false);
 })();

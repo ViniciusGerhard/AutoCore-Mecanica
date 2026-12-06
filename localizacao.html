@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Localização | AutoCore</title>
+    <meta
+      name="description"
+      content="Endereço, mapa e formas de contato da oficina AutoCore."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <button type="button" class="skip" id="pular">Pular para o conteúdo</button>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="logo" href="index.html">
+          <img src="logo.png" alt="AutoCore, início" />
+        </a>
+        <nav id="menu" aria-label="Principal">
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="agendamentos.html">Agendamento</a></li>
+            <li><a href="localizacao.html" aria-current="page">Localização</a></li>
+          </ul>
+          <a class="btn btn-light" href="agendamentos.html">Agendar serviço</a>
+        </nav>
+        <button
+          type="button"
+          class="menu-btn"
+          id="menu-btn"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <section class="view" data-view="localizacao" aria-label="Localização">
+        <header class="page-head">
+          <div class="wrap">
+            <h1 tabindex="-1">Localização e horários</h1>
+            <p>Endereço e formas de contato da oficina.</p>
+          </div>
+        </header>
+        <div class="section wrap">
+          <div class="info">
+            <div>
+              <section class="secao-endereco">
+                <h2>Onde Estamos Localizados</h2>
+                <p>Av. Cel. Procópio Gomes, 911 - Bucarein, Joinville - SC, 89202-423</p>
+                <div class="mapa-container">
+                  <iframe
+                    class="mapa-iframe"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3576.377283146536!2d-48.843015224490735!3d-26.31428006846608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94deb053595bd7fb%3A0xf74d98f507c1d560!2sSENAI%20Joinville%20Sul!5e0!3m2!1spt-BR!2sbr!4v1796431234223!5m2!1spt-BR!2sbr"
+                  ></iframe>
+                </div>
+              </section>
+            </div>
+            <div>
+              <h2>Telefone e contato</h2>
+              <p data-biz="phone"></p>
+              <p data-biz="email"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-in">
+        <div>
+          <a class="logo" href="index.html">
+            <img src="logo.png" alt="AutoCore, início" />
+          </a>
+          <p>Tecnologia, qualidade e confiança para o seu veículo.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <h2>Navegação</h2>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="agendamentos.html">Agendamento</a></li>
+            <li><a href="localizacao.html">Localização</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contato</h2>
+          <p>Av. Cel. Procópio Gomes, 911 - Bucarein, Joinville - SC, 89202-423</p><br>
+          <p data-biz="phone"></p>
+          <p data-biz="email"></p>
+        </div>
+      </div>
+      <p class="wrap legal">© <span id="ano"></span> AutoCore.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
