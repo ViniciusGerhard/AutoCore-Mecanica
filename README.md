@@ -6,7 +6,7 @@ Site institucional desenvolvido para a oficina **AutoCore Mecânica**, apresenta
 
 ## Linguagens utilizadas
 - HTML5
-- CSS3
+- CSS
 - JavaScript
 
 
