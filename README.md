@@ -9,6 +9,7 @@ Site institucional desenvolvido para a oficina **AutoCore Mecânica**, apresenta
 - CSS3
 - JavaScript
 
+
 ## O que o site entrega...
 - Apresentação dos serviços da oficina.
 - Layout responsivo (funciona no celular e no computador).
